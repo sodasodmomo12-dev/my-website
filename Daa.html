@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>daa_dy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playwrite+DE+SAS&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG1oYWxoNjR6eGhiczhjYzdrd3Fjb2h4ZzgzY2Q4Zm02cGhlMGN1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AASpYzgz4qKw07JUbX/giphy.gif') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Prompt', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+      transition: all 1s ease;
+    }
+
+    .overlay.hide {
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(0);
+    }
+
+    .overlay h2 {
+      font-size: 2.5em;
+      color: #fff;
+      margin-bottom: -130px;
+    }
+
+    .overlay button {
+      padding: 1000px 1000px;
+      font-size: 5em;
+      border: none;
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .overlay button:hover {
+      background: rgba(0, 0, 0, 0.6);
+      transform: scale(1.05);
+    }
+
+    .profile {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+      z-index: 1;
+    }
+
+    .profile.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    p {
+      color: #f8e71c;
+      font-weight: 500;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    .links a {
+      display: block;
+      width: 200px;
+      margin: 10px auto;
+      padding: 12px;
+      border-radius: 30px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .links a:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- หน้าปกเบลอ -->
+  <div class="overlay" id="overlay">
+    <h2>กดดิถ้าอยากดูอ่ะ daa_dy 😡</h2>
+    <button id="enterBtn">Click </button>
+  </div>
+
+  <!-- เนื้อหาหลัก -->
+  <div class="profile" id="profile">
+    <img class="avatar" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHozd2E4a3lnaXoxaDZhYmFsbW56eWx5aWNlNWhwbmo1a2VhYnN1dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qJzZ4APiDZQuJDY7vh/giphy.gif" alt="Profile">
+    <h1>daa_dy</h1>
+    <p>โอ้ยกดมาไม 😤😤</p>
+    <div class="links">
+      <a href="https://https://www.instagram.com/daa15day//" target="_blank">Instagram</a>
+    </div>
+  </div>
+
+  <!-- เพลง -->
+  <audio id="bgmusic" loop muted>
+    <source src="file:///D:/%E0%B8%8C%E0%B8%9F%E0%B8%97%E0%B8%B3/Download.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const profile = document.getElementById('profile');
+    const audio = document.getElementById('bgmusic');
+    const enterBtn = document.getElementById('enterBtn');
+
+    enterBtn.addEventListener('click', () => {
+      overlay.classList.add('hide');
+      profile.classList.add('show');
+      audio.muted = false;
+      audio.play();
+    });
+  </script>
+</body>
+</html>
